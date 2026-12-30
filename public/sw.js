@@ -1,7 +1,7 @@
 /* Keeps the app's own files so it opens without internet. The network always comes first, so a new version is never held back.
    Rides, complaints and every other answer from the server are never kept here. */
 'use strict';
-const BOX = 'public-eye-8', FILES = ['./', 'style.css', 'places.js', 'pois.js', 'roads.js', 'core.js', 'seed.js', 'kannada.js', 'ui.js', 'passenger.js', 'driver.js', 'police.js', 'features.js', 'call.js', 'hire.js', 'tour.js', 'main.js', 'icon.svg', 'icon-192.png', 'app.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/qrcode.js', 'vendor/jsQR.js'];
+const BOX = 'public-eye-9', FILES = ['./', 'style.css', 'places.js', 'pois.js', 'roads.js', 'core.js', 'seed.js', 'kannada.js', 'ui.js', 'device.js', 'passenger.js', 'driver.js', 'police.js', 'features.js', 'call.js', 'hire.js', 'tour.js', 'main.js', 'icon.svg', 'icon-192.png', 'app.webmanifest', 'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/qrcode.js', 'vendor/jsQR.js', 'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(BOX).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('public-eye-') && k !== BOX).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -27,6 +27,24 @@ A passenger opens **Book by phone call** (no account needed), types a mobile num
 - **The 30% is a sample value.** Admin, Fares, Share auto changes it or turns it off (0). It needs approval by the transport authority.
 - **Demo.** One device: Demo next to Stops and Share auto on the sign-in page, or the button Add a sample co-passenger while waiting. Two phones: both book Share auto for the same way within 2 minutes, with different mobile numbers.
 
+## Host on Render
+
+One public https link that every phone shares, on any network. [render.yaml](render.yaml) holds the settings.
+
+1. Sign in at https://dashboard.render.com with GitHub, choose **New**, then **Blueprint**, and pick this repository.
+2. Render asks for **STAFF_CODE**. Type your own secret of 8 or more characters. Police and admin sign-in then needs it, also for the demo accounts, because their password is public. If it is missing, the server makes a random one and writes it in its log.
+3. Press **Apply** and open the link when it says Live. Every push to `main` runs the tests and then deploys again.
+
+**The free plan loses new data**: Render's free servers sleep after 15 minutes without visitors, and each sleep, restart or deploy puts the sample data back. Download a backup first (Admin, Backup) and restore it afterwards. To keep data for good, use a paid plan with a disk; the lines are in render.yaml. Use sample names and numbers on a public demo: no SMS service checks who owns a number, and the demo passenger and driver accounts are shared by everyone.
+
+## Where data is kept
+
+- **Server:** one SQLite database for everyone. This is the main one. A copy is made each day and the last 7 are kept.
+- **Phone:** a passenger's or driver's own SQLite database (sql.js, saved in the browser's storage), with only that person's rides and details. The app opens from it without internet. Ratings, favourites, emergency contacts and complaints made without internet wait there and are sent once when it is back. Booking and ride actions need internet. Logging out deletes it. My account, Saved on this phone.
+- **Riders register:** Police, Riders. Only officer and admin accounts can open it; the server refuses everyone else. Numbers are partly hidden in the list, and each opened record is written in the audit trail. Police data is never saved on a device by the app. A driver still sees the name of the passenger they carry, and the number during the ride.
+- **Backup:** Admin, Backup. Download the whole database, or restore it. A restore checks the file, keeps a copy of the present data and signs everyone out.
+- The GitHub Pages copy has no server: each browser keeps its own sample data there.
+
 ## Schedule an auto
 
 A signed-in passenger books one verified driver by the hour (1 to 6), for a full day (8 hours), a week or a month, up to 60 days ahead, in day hours only. Week and month: 1 to 8 hours a day, every day, Monday to Saturday or Monday to Friday. The price is fixed first; only days that happen are charged. All free drivers with valid papers near the pickup are asked, or a saved driver first (others after 2 hours). Each day starts with the passenger's code. A driver cannot take work that clashes, and gets no normal rides from 30 minutes before. Both get a reminder an hour before. The passenger can skip a day up to 2 hours before or cancel the rest. If a driver drops out or is suspended, others are asked. Police: Scheduled autos. **Sample prices** (₹180 an hour; day 10%, week 15%, month 25% less; 10 km an hour): Admin, Fares. They need approval by the transport authority. The kilometre limit is shown but not measured, and reminders are inside the app only.

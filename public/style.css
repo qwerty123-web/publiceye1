@@ -640,3 +640,7 @@ details.card:not([open]){gap:0}details.card>summary{cursor:pointer;min-height:28
 .hp{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.hp{grid-template-columns:repeat(4,1fr)}}.two-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two-in>*{min-width:0}
 .step-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px}.step-row .grow{flex:1}.step-row .circ{border:0;font-size:24px;font-weight:700}.step-n{font-size:22px;min-width:28px;text-align:center}
 .hire-pol{display:block}.hire-pol summary{cursor:pointer}.hire-pol summary .grow{flex:1}
+.band.warn{background:#fff3d6;color:#4a3300}
+.staff-ask{border:0;border-radius:18px;padding:22px;width:min(92vw,400px);color:var(--ink,#14231b)}
+.staff-ask::backdrop{background:rgba(4,30,19,.55)}
+.page ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
